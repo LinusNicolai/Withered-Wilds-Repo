@@ -1,0 +1,601 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &284672438925458311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7998845607105291836}
+  m_Layer: 0
+  m_Name: Wolf_Pack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7998845607105291836
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 284672438925458311}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2825751436045352644}
+  - {fileID: 5618697381732466156}
+  - {fileID: 2291993055662750167}
+  - {fileID: 4423261017449683193}
+  - {fileID: 1045259667483775286}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1456234490573592257
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7998845607105291836}
+    m_Modifications:
+    - target: {fileID: 2419205301844667358, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_Name
+      value: Electric_Wolf_Alpha
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2419205301844667358, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3322998741849552118}
+    - targetCorrespondingSourceObject: {fileID: 2419205301844667358, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 992983526113396498}
+  m_SourcePrefab: {fileID: 100100000, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+--- !u!4 &2825751436045352644 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3675641500538497029, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+  m_PrefabInstance: {fileID: 1456234490573592257}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3866107090476924191 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2419205301844667358, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+  m_PrefabInstance: {fileID: 1456234490573592257}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3322998741849552118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3866107090476924191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e36c07c7c744d44b94dbba5917fe018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalWander
+  homePosition: {x: 0, y: 0, z: 0}
+  homeRadius: 22
+  shortestPause: 3
+  longestPause: 10
+  turnSpeed: 90
+  runsFromPlayer: 0
+  scareDistance: 7
+--- !u!114 &992983526113396498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3866107090476924191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 310c35be1e0e5d84289b5661134236ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfPackAlpha
+  packMembers:
+  - {fileID: 719038767104332242}
+  - {fileID: 672638926772170844}
+  - {fileID: 8953481431448557810}
+  - {fileID: 7422052141559441508}
+  shortestWait: 25
+  longestWait: 60
+  howlSeconds: 4
+--- !u!114 &7116773680628094880 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8572125222560350561, guid: 03cb6313cec61a84893b4769e10dba97, type: 3}
+  m_PrefabInstance: {fileID: 1456234490573592257}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3866107090476924191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea40fd86c40ebc643ad8b4f04432870e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAnimation
+--- !u!1001 &4086128738857837233
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7998845607105291836}
+    m_Modifications:
+    - target: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_Name
+      value: Electric_Wolf_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3188592141464439216}
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 719038767104332242}
+  m_SourcePrefab: {fileID: 100100000, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+--- !u!4 &5618697381732466156 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 4086128738857837233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5796696412612012909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 4086128738857837233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3188592141464439216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5796696412612012909}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e36c07c7c744d44b94dbba5917fe018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalWander
+  homePosition: {x: 0, y: 0, z: 0}
+  homeRadius: 14
+  shortestPause: 3
+  longestPause: 10
+  turnSpeed: 90
+  runsFromPlayer: 0
+  scareDistance: 7
+--- !u!114 &719038767104332242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5796696412612012909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a14cc650bdd94734f9dc43bdb40b1822, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfPackMember
+  alpha: {fileID: 7116773680628094880}
+  placeInPack: {x: -2.5, y: 0, z: -2.5}
+  startDistance: 2
+  stopDistance: 0.6
+  runDistance: 7
+  turnSpeed: 200
+--- !u!1001 &5201608615799916452
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7998845607105291836}
+    m_Modifications:
+    - target: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_Name
+      value: Electric_Wolf_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7348970876289955433}
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8953481431448557810}
+  m_SourcePrefab: {fileID: 100100000, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+--- !u!1 &2371439488795299448 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 5201608615799916452}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7348970876289955433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2371439488795299448}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e36c07c7c744d44b94dbba5917fe018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalWander
+  homePosition: {x: 0, y: 0, z: 0}
+  homeRadius: 14
+  shortestPause: 3
+  longestPause: 10
+  turnSpeed: 90
+  runsFromPlayer: 0
+  scareDistance: 7
+--- !u!114 &8953481431448557810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2371439488795299448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a14cc650bdd94734f9dc43bdb40b1822, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfPackMember
+  alpha: {fileID: 7116773680628094880}
+  placeInPack: {x: -4.5, y: 0, z: -5.5}
+  startDistance: 2
+  stopDistance: 0.6
+  runDistance: 7
+  turnSpeed: 200
+--- !u!4 &4423261017449683193 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 5201608615799916452}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7675132696431355530
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7998845607105291836}
+    m_Modifications:
+    - target: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_Name
+      value: Electric_Wolf_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 135839788329590471}
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 672638926772170844}
+  m_SourcePrefab: {fileID: 100100000, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+--- !u!1 &163629704113368918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 7675132696431355530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &135839788329590471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163629704113368918}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e36c07c7c744d44b94dbba5917fe018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalWander
+  homePosition: {x: 0, y: 0, z: 0}
+  homeRadius: 14
+  shortestPause: 3
+  longestPause: 10
+  turnSpeed: 90
+  runsFromPlayer: 0
+  scareDistance: 7
+--- !u!114 &672638926772170844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163629704113368918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a14cc650bdd94734f9dc43bdb40b1822, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfPackMember
+  alpha: {fileID: 7116773680628094880}
+  placeInPack: {x: 2.5, y: 0, z: -3}
+  startDistance: 2
+  stopDistance: 0.6
+  runDistance: 7
+  turnSpeed: 200
+--- !u!4 &2291993055662750167 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 7675132696431355530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8920721765871619691
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7998845607105291836}
+    m_Modifications:
+    - target: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_Name
+      value: Electric_Wolf_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7532756408933545004}
+    - targetCorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7422052141559441508}
+  m_SourcePrefab: {fileID: 100100000, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+--- !u!4 &1045259667483775286 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8452490208359112541, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 8920721765871619691}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1371941962117564343 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7549960266929654236, guid: 4c28c65c4b02cf24ab9ee12727a9d445, type: 3}
+  m_PrefabInstance: {fileID: 8920721765871619691}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7532756408933545004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371941962117564343}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e36c07c7c744d44b94dbba5917fe018, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalWander
+  homePosition: {x: 0, y: 0, z: 0}
+  homeRadius: 14
+  shortestPause: 3
+  longestPause: 10
+  turnSpeed: 90
+  runsFromPlayer: 0
+  scareDistance: 7
+--- !u!114 &7422052141559441508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371941962117564343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a14cc650bdd94734f9dc43bdb40b1822, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfPackMember
+  alpha: {fileID: 7116773680628094880}
+  placeInPack: {x: 4.2, y: 0, z: -6}
+  startDistance: 2
+  stopDistance: 0.6
+  runDistance: 7
+  turnSpeed: 200

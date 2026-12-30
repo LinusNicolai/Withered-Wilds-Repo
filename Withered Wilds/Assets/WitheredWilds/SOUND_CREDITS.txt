@@ -1,0 +1,255 @@
+﻿VEM SOM HAR SPELAT IN LJUDEN
+============================
+
+Effekterna och naturljuden bygger på riktiga inspelningar som är fria att använda i spel.
+De är klippta, blandade och ändrade i tonhöjd för Withered Wilds. Musiken är gjord med kod av Claude.
+
+Nämn upphovspersonerna i spelet, till exempel med den korta texten här under i en ruta som heter Credits.
+Spara den här filen i projektet.
+
+
+KORT TEXT ATT HA I SPELET
+  Sound effects from 0 A.D. by Wildfire Games (CC BY-SA 3.0, wildfiregames.com),
+  Flare by Clint Bellanger and contributors (CC BY-SA 3.0, flarerpg.org),
+  Stendhal, Kenney (kenney.nl), Superpowers by Sparklin Labs and freesound.org.
+  Full list in SOUND_CREDITS.txt
+
+
+VILLKOREN I KORTHET
+  CC0 och public domain   får användas fritt
+  CC BY                   får användas om du nämner namnet
+  CC BY-SA                får användas om du nämner namnet. Delar du ut ljudfilerna ska de ha samma licens.
+
+
+SAMLINGAR
+  0 A.D., Wildfire Games. CC BY-SA 3.0
+    https://www.wildfiregames.com/   https://creativecommons.org/licenses/by-sa/3.0/
+  Flare: Empyrean Campaign, Clint Bellanger med flera. CC BY-SA 3.0
+    https://github.com/flareteam/flare-game
+  Kenney, UI Audio och Interface Sounds. CC0
+    https://kenney.nl/
+  Superpowers Asset Packs, Sparklin Labs. CC0
+    https://github.com/sparklinlabs/superpowers-asset-packs
+  Ljuden under de två nästa rubrikerna är hämtade genom spelet Stendhal och samlingen ESC-50 av Karol J. Piczak:
+    https://github.com/arianne/stendhal   https://github.com/karolpiczak/ESC-50
+    ESC-50 som helhet får bara användas i sådant som inte säljs. Säljer du spelet någon gång, hämta de ljuden direkt från länkarna.
+
+
+SKA NÄMNAS (CC BY)
+  andersmmg: shovel_dig (CC BY 3.0)
+    https://freesound.org/s/516318/
+  Andune: Schafe.wav (CC BY 3.0)
+    https://freesound.org/people/Andune/sounds/61635/
+  Andune: horse-snort-01 (CC BY 3.0)
+    https://freesound.org/people/Andune/sounds/61605/
+  andydonaldson6: Fire Burning (CC BY 3.0)
+    https://freesound.org/people/andydonaldson6/sounds/147965/
+  Bob H: kobold-snort-01 (CC BY 3.0)
+    https://www.youtube.com/watch?v=gmFFv-rXLeU
+  CGEffex: attack-melee-02 (CC BY 3.0)
+    https://freesound.org/people/CGEffex/sounds/98341/
+  CGEffex: attack-melee-01 (CC BY 3.0)
+    https://freesound.org/people/CGEffex/sounds/98341/
+  confusion_music: Pig 7 (B).wav (CC BY 3.0)
+    https://freesound.org/people/confusion_music/sounds/103421/
+  confusion_music: Pig 6 (A).wav (CC BY 3.0)
+    https://freesound.org/people/confusion_music/sounds/103420/
+  Dorothy Jean Thompson (pyro13djt): undead-06 (CC BY 3.0)
+    https://freesound.org/people/pyro13djt/sounds/256032/,
+  Jovica: Wind 02.flac (CC BY 3.0)
+    https://freesound.org/people/Jovica/sounds/47709/
+  markfrancombe: fire.mp3 (CC BY 3.0)
+    https://freesound.org/people/markfrancombe/sounds/17565/
+  newagesoup: wolf-growl-01 (CC BY 3.0)
+    https://freesound.org/people/newagesoup/sounds/338674/
+  poots: lamia_hiss-02 (CC BY 3.0)
+    https://freesound.org/people/poots/sounds/71031/
+  qubodup: orc-snarl-01 (CC BY 3.0)
+    https://freesound.org/people/qubodup/sounds/212764/
+  skyklan47: RRMX SMALL FIRE.wav (CC BY 3.0)
+    https://freesound.org/people/skyklan47/sounds/193473/
+  Tim Kahn: ogre-yell-01 (CC BY 3.0)
+    https://freesound.org/people/tim.kahn/sounds/163728/
+  tylerandbergsd: bear-03 (CC BY 3.0)
+    https://freesound.org/people/tylerandbergsd/sounds/416859/
+  urupin: Sylvia communis (slavka gray). (CC BY 3.0)
+    https://freesound.org/people/urupin/sounds/159609/
+  videog: tiger-snarl-01 (CC BY 3.0)
+    https://freesound.org/people/videog/sounds/149190/
+  videog: tiger-roar-02 (CC BY 3.0)
+    https://freesound.org/people/videog/sounds/149190/
+  www.bonson.ca: chicken-01 (CC BY 3.0)
+    https://freesound.org/people/www.bonson.ca/sounds/24967/
+  www.bonson.ca: chicken-02 (CC BY 3.0)
+    https://freesound.org/people/www.bonson.ca/sounds/24967/
+
+
+FRIA (CC0 ELLER PUBLIC DOMAIN)
+  7h3_lark: snake-05 (CC0)
+    https://freesound.org/people/7h3_lark/sounds/268580/
+  Adam_N: river-01 (CC0)
+    https://freesound.org/people/Adam_N/sounds/166310/
+  adneonlux: Evening_crickets.wav (CC0)
+    https://freesound.org/people/adneonlux/sounds/195707/
+  Allan K Zepeda (ALLANZ10D): rocks-1 (CC0)
+    https://freesound.org/people/ALLANZ10D/sounds/155934/
+  Andy_Gardner: thunder-02 (CC0)
+    https://freesound.org/people/Andy_Gardner/sounds/238145/
+  apolloaiello: kobold_bark-04 (CC0)
+    https://freesound.org/people/apolloaiello/sounds/276267/
+  Bidone: lion-roar-02 (CC0)
+    https://freesound.org/people/Bidone/sounds/69570/
+  cognito perceptu: lamb-02 (CC0)
+    https://freesound.org/people/cognito%20perceptu/sounds/88423/
+  cognito perceptu: sheep-04 (CC0)
+    https://freesound.org/people/cognito%20perceptu/sounds/88423/
+  cognito perceptu: sheep-01 (CC0)
+    https://freesound.org/people/cognito%20perceptu/sounds/88423/
+  dauser: bird-raven-01 (CC0)
+    https://freesound.org/people/dauser/sounds/328846/
+  Dave Welsh: thunder-05 (CC0)
+    https://freesound.org/people/Dave%20Welsh/sounds/194364/
+  dave.des: wings-flap-large-1 (CC0)
+    https://freesound.org/people/dave.des/sounds/127197/
+  Dennis Johansson (MrAuralization): wind_light (CC0)
+    https://freesound.org/people/MrAuralization/sounds/243617/
+  Department64: creak-tree-2 (CC0)
+    https://freesound.org/people/Department64/sounds/95262/
+  ericlichtenberg: liquid-fill-01 (CC0)
+    https://freesound.org/people/ericlichtenberg/sounds/432350/
+  felix.blume: A herd of sheep are bleating, some dogs are barking and the horses are neighing... in a field in patagonia (Tierra del Fuego, Argentina) (CC0)
+    https://freesound.org/people/felix.blume/sounds/197408/
+  felix.blume: Chickens in the hen house, in a farm in the south of Patagonia (CC0)
+    https://freesound.org/people/felix.blume/sounds/187549/
+  felix.blume: A pig grunting, grumbling and falling asleep (France, Limousin) (CC0)
+    https://freesound.org/people/felix.blume/sounds/158746/
+  Filipe Chagas: Dock,Wood,Creak,Water,Laping.wav (CC0)
+    https://freesound.org/people/Filipe%20Chagas/sounds/91912/
+  Florian Reichelt: snake-cobra-2 (CC0)
+    https://freesound.org/s/423454/
+  frasbr: roar-dragon-2 (CC0)
+    https://freesound.org/people/frasbr/sounds/145729/
+  fws.gov: rattlesnake-1 (public domain)
+    https://soundbible.com/237-Rattlesnake-Rattle.html
+  Félix Blume: baby_croc-4 (CC0)
+    https://freesound.org/people/felix.blume/sounds/403373/
+  Félix Blume: baby_croc-3 (CC0)
+    https://freesound.org/people/felix.blume/sounds/403373/
+  Félix Blume: baby_croc-2 (CC0)
+    https://freesound.org/people/felix.blume/sounds/403373/
+  Félix Blume: baby_croc-1 (CC0)
+    https://freesound.org/people/felix.blume/sounds/403373/
+  Félix Blume: wind (CC0)
+    https://freesound.org/people/felix.blume/sounds/146436/
+  ibm5155: roar-large-1 (CC0)
+    https://freesound.org/people/ibm5155/sounds/174913/
+  ideiasemvideo: Black_Pigs_Fighting_Alentejo_Portugal_2011.wav (CC0)
+    https://freesound.org/people/ideiasemvideo/sounds/132383/
+  Info-farmer: lion-roar-01 (public domain)
+    https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg
+  Joel Azzopardi (JoelAudio): roar-dragon-1 (CC0)
+    https://freesound.org/people/JoelAudio/sounds/85568/
+  jongrubbs: EXT_RainInPuddle.wav (CC0)
+    https://freesound.org/people/jongrubbs/sounds/202898/
+  Jordan Irwin (AntumDeluge): mutant-frog-2 (CC0)
+    https://opengameart.org/node/81249
+  Jordan Irwin (AntumDeluge): attack-melee-05 (CC0)
+    https://opengameart.org/node/100746
+  Jordan Irwin (AntumDeluge): attack-melee-03 (CC0)
+    https://opengameart.org/node/100746
+  Jordan Irwin (AntumDeluge): mouse-2 (CC0)
+    https://opengameart.org/node/16331
+  Jordan Irwin (AntumDeluge): attack-melee-07 (CC0)
+    https://opengameart.org/node/100746
+  Jordan Irwin (AntumDeluge): attack-melee-04 (CC0)
+    https://opengameart.org/node/100746
+  Jordan Irwin (AntumDeluge): mutant-frog-1 (CC0)
+    https://opengameart.org/node/81249
+  ketamineface: werewolf_snarl-01 (CC0)
+    https://freesound.org/people/ketamineface/sounds/242057/
+  ketamineface: werewolf_growl-01 (CC0)
+    https://freesound.org/people/ketamineface/sounds/242057/
+  killyourpepe: wolf-howl-02 (CC0)
+    https://freesound.org/people/killyourpepe/sounds/395192/
+  l3ardoc: Water droplets (CC0)
+    https://freesound.org/people/l3ardoc/sounds/212604/
+  Lisa Redfern: dog-snarl-1 (public domain)
+    https://soundbible.com/2034-Growling-Snarling-Dogs.html
+  Lisa Redfern: dog-snarl-2 (public domain)
+    https://soundbible.com/2034-Growling-Snarling-Dogs.html
+  lolamadeus: Distressed Mother Cow and Calves.wav (CC0)
+    https://freesound.org/people/lolamadeus/sounds/194899/
+  lostchocolatelab: clang-metallic-1 (CC0)
+    https://freesound.org/people/lostchocolatelab/sounds/1468/
+  Marcus Dellicompagni - www.PoundSound.co.uk: rain_heavy (CC0)
+    https://freesound.org/people/dingo1/sounds/134721
+  martinimeniscus: glass-break-2 (CC0)
+    https://freesound.org/people/martinimeniscus/sounds/164462/
+  MentalSanityOff: 01-21 Footsteps, sneakers on gravel and leaves.wav (CC0)
+    https://freesound.org/people/MentalSanityOff/sounds/218304/
+  Mewsel: Chihuahua Barks (CC0)
+    https://freesound.org/people/Mewsel/sounds/208030/
+  moffet: puppy-bark-1 (CC0)
+    https://freesound.org/people/moffet/sounds/72579/
+  NaturesTemper: werewolf_howl-01 (CC0)
+    https://freesound.org/people/NaturesTemper/sounds/398430/
+  ngruber: Breaking Glass (CC0)
+    https://freesound.org/people/ngruber/sounds/204777/
+  Nic3_one: attack-fire-2 (CC0)
+    https://freesound.org/people/Nic3_one/sounds/166555/
+  Nic3_one: attack-fire-3 (CC0)
+    https://freesound.org/people/Nic3_one/sounds/166555/
+  Nic3_one: attack-fire-1 (CC0)
+    https://freesound.org/people/Nic3_one/sounds/166555/
+  pawsound: water-slosh-02 (CC0)
+    https://freesound.org/people/pawsound/sounds/154881/
+  pawsound: water-slosh-01 (CC0)
+    https://freesound.org/people/pawsound/sounds/154881/
+  pawsound: water-slosh-03 (CC0)
+    https://freesound.org/people/pawsound/sounds/154881/
+  Rudmer_Rotteveel: chicken-03 (CC0)
+    https://freesound.org/people/Rudmer_Rotteveel/sounds/316921/
+  scorpion67890: imp-laugh-01 (CC0)
+    https://freesound.org/people/scorpion67890/sounds/205751/
+  shyguy014: rat-squeak-02 (CC0)
+    https://freesound.org/people/shyguy014/sounds/463789/
+  SmallQuadruped: grunt-large-1 (CC0)
+    https://freesound.org/people/SmallQuadruped/sounds/42201/
+  SmallQuadruped: growl-large-3 (CC0)
+    https://freesound.org/people/SmallQuadruped/sounds/42201/
+  SmallQuadruped: grunt-large-2 (CC0)
+    https://freesound.org/people/SmallQuadruped/sounds/42201/
+  sphion: thunder-03 (CC0)
+    https://freesound.org/people/sphion/sounds/158525/
+  sphion: thunder-04 (CC0)
+    https://freesound.org/people/sphion/sounds/158525/
+  stephan: goat-1 (public domain)
+    https://soundbible.com/1662-Farm.html
+  stewdio2003: wind_heavy (CC0)
+    https://freesound.org/people/stewdio2003/sounds/238374/
+  stijnjobse: kast_extreem_kraken.mp3 (CC0)
+    https://freesound.org/people/stijnjobse/sounds/103401/
+  TheAcidRomance: Pig Squealing.mp3 (CC0)
+    https://freesound.org/people/TheAcidRomance/sounds/260640/
+  toefur: rat-squeak-01 (CC0)
+    https://freesound.org/people/toefur/sounds/288941/
+  U.S. Fish & Wildlife Service: bear-02 (public domain)
+    https://fws.gov/video/sound.htm
+  U.S. Fish & Wildlife Service: bear-01 (public domain)
+    https://fws.gov/video/sound.htm
+  UncleSigmund: breath.wav (CC0)
+    https://freesound.org/people/UncleSigmund/sounds/30709/
+  unnamed: pig-squeal-01 (public domain)
+    https://www.mediacollege.com/downloads/sound-effects/animals/pig/
+  vibe_crc: shake-leaves-1 (CC0)
+    https://freesound.org/people/vibe_crc/sounds/59315/
+  vonz: thunder-01 (CC0)
+    https://freesound.org/people/vonz/sounds/188767/
+  winsx87: bird-pigeon-flap-1 (CC0)
+    https://freesound.org/people/winsx87/sounds/152024/
+  wobbleboxx: stat_up-01 (CC0)
+    https://opengameart.org/node/31038
+  Yoyodaman234: thunder-08 (CC0)
+    https://freesound.org/people/Yoyodaman234/sounds/253953/
+  Zabuhailo: giantrat-growl-01 (CC0)
+    https://freesound.org/people/Zabuhailo/sounds/146968/
