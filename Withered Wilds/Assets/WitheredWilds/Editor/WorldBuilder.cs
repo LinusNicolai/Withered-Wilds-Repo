@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 
 // Bygger hela ön i en NY scen. Välj i menyn: Withered Wilds > 3. Build World
 // Inget av det du redan har i projektet ändras.
+// Har du redan byggt ön och vill ha det nyaste i den? Välj 4. Update Open World i stället.
 public static class WorldBuilder
 {
     // ------------------------------------------------------------ Mått på världen (meter)
@@ -90,6 +91,9 @@ public static class WorldBuilder
             ShowProgress("Ställer ut träd, stenar och byggnader", 0.5f);
             PlaceEverything(world.transform);
 
+            ShowProgress("Bygger muren runt världsträdet", 0.87f);
+            CreateTreeWall(world.transform);
+
             ShowProgress("Lägger ut vatten och lava", 0.88f);
             CreateWaterAndLava(world.transform);
 
@@ -128,6 +132,52 @@ public static class WorldBuilder
         {
             EditorUtility.ClearProgressBar();
         }
+    }
+
+    // ============================================================ Uppdatera en värld som redan är byggd
+
+    // Lägger in det nyaste i den värld som är öppen, utan att bygga om allt.
+    // Din spelare, dina egna saker och allt du har flyttat ligger kvar.
+    [MenuItem("Withered Wilds/4. Update Open World", false, 4)]
+    public static void UpdateOpenWorld()
+    {
+        if (!FindRootFolder())
+        {
+            EditorUtility.DisplayDialog("Withered Wilds", "Hittar inte filen World_Placement.csv. Lägg hela mappen WitheredWilds i Assets.", "OK");
+            return;
+        }
+
+        GameObject world = GameObject.Find("World");
+
+        if (world == null || world.transform.Find("Landmarks") == null)
+        {
+            EditorUtility.DisplayDialog("Withered Wilds", "Öppna scenen med ön först. Den heter Withered_Wilds_World och ligger i mappen WitheredWilds.", "OK");
+            return;
+        }
+
+        try
+        {
+            projectUsesUrp = GraphicsSettings.currentRenderPipeline != null;
+
+            ShowProgress("Förbereder modeller", 0.1f);
+            PrepareModels();
+
+            ShowProgress("Skapar prefabs", 0.3f);
+            paletteMaterial = CreatePaletteMaterial();
+            CreateAllPrefabs();
+
+            ShowProgress("Bygger muren runt världsträdet", 0.7f);
+            CreateTreeWall(world.transform);
+
+            EditorSceneManager.MarkSceneDirty(world.scene);
+            AssetDatabase.SaveAssets();
+        }
+        finally
+        {
+            EditorUtility.ClearProgressBar();
+        }
+
+        EditorUtility.DisplayDialog("Withered Wilds", "Klart! Tryck Ctrl+S för att spara scenen.", "OK");
     }
 
     // ============================================================ Hjälpmetoder
@@ -800,6 +850,130 @@ public static class WorldBuilder
         smallThings.gameObject.AddComponent<HideFarChunks>().viewDistance = 320f;
 
         SetUpTreeGate(gate);
+    }
+
+    // ============================================================ Muren runt världsträdet
+
+    // Höga stenar runt hela kratern, så att porten är enda vägen in till trädet
+    private static void CreateTreeWall(Transform world)
+    {
+        // Finns det redan en mur tas den bort först, så att det inte blir två
+        Transform oldWall = world.Find("Tree_Wall");
+
+        if (oldWall != null)
+        {
+            Object.DestroyImmediate(oldWall.gameObject);
+        }
+
+        Transform treeWall = CreateGroup("Tree_Wall", world);
+
+        foreach (string[] row in ReadTable("World_Tree_Wall.csv"))
+        {
+            string modelName = row[0];
+            Vector3 position = new Vector3(ReadNumber(row[1]), ReadNumber(row[2]), ReadNumber(row[3]));
+            float rotation = ReadNumber(row[4]);
+            float scale = ReadNumber(row[5]);
+
+            PlacePrefab(modelName, treeWall, position, rotation, scale);
+        }
+
+        List<Vector3> wallLine = ReadWallLine();
+
+        AddInvisibleWall(treeWall, wallLine);
+        HideThingsInsideWall(world, wallLine);
+    }
+
+    // Punkterna som muren följer, från portens ena sida till den andra
+    private static List<Vector3> ReadWallLine()
+    {
+        List<Vector3> wallLine = new List<Vector3>();
+
+        foreach (string[] row in ReadTable("World_Tree_Wall_Line.csv"))
+        {
+            wallLine.Add(new Vector3(ReadNumber(row[0]), ReadNumber(row[1]), ReadNumber(row[2])));
+        }
+
+        return wallLine;
+    }
+
+    // Osynliga väggar inne i stenarna, så att det inte går att hoppa sig över någonstans
+    private static void AddInvisibleWall(Transform treeWall, List<Vector3> wallLine)
+    {
+        Transform invisibleWall = CreateGroup("Invisible_Wall", treeWall);
+
+        float wallHeight = 240f;
+        float wallThickness = 4f;
+
+        for (int pointNumber = 0; pointNumber < wallLine.Count - 1; pointNumber++)
+        {
+            Vector3 startPoint = wallLine[pointNumber];
+            Vector3 endPoint = wallLine[pointNumber + 1];
+
+            Vector3 direction = endPoint - startPoint;
+            direction.y = 0f;
+
+            Transform wallPart = CreateGroup("Wall_Part_" + pointNumber, invisibleWall);
+            wallPart.position = (startPoint + endPoint) / 2f;
+            wallPart.rotation = Quaternion.LookRotation(direction);
+
+            BoxCollider wallCollider = wallPart.gameObject.AddComponent<BoxCollider>();
+            wallCollider.size = new Vector3(wallThickness, wallHeight, direction.magnitude + wallThickness);
+            wallCollider.center = new Vector3(0f, wallHeight / 2f - 40f, 0f);
+        }
+    }
+
+    // Träd och stenar som skulle stå mitt inne i muren göms. De tas inte bort
+    private static void HideThingsInsideWall(Transform world, List<Vector3> wallLine)
+    {
+        string[] groupNames = { "Landmarks", "Trees", "Rocks_And_Bushes" };
+
+        foreach (string groupName in groupNames)
+        {
+            Transform group = world.Find(groupName);
+
+            if (group == null)
+            {
+                continue;
+            }
+
+            foreach (Transform chunk in group)
+            {
+                foreach (Transform thing in chunk)
+                {
+                    if (DistanceToWall(thing.position, wallLine) < 9f)
+                    {
+                        thing.gameObject.SetActive(false);
+                    }
+                }
+            }
+        }
+    }
+
+    // Kortaste avståndet på marken mellan en punkt och muren
+    private static float DistanceToWall(Vector3 position, List<Vector3> wallLine)
+    {
+        float shortestDistance = float.MaxValue;
+        Vector2 point = new Vector2(position.x, position.z);
+
+        for (int pointNumber = 0; pointNumber < wallLine.Count - 1; pointNumber++)
+        {
+            Vector2 startPoint = new Vector2(wallLine[pointNumber].x, wallLine[pointNumber].z);
+            Vector2 endPoint = new Vector2(wallLine[pointNumber + 1].x, wallLine[pointNumber + 1].z);
+            Vector2 direction = endPoint - startPoint;
+
+            // Hur långt längs väggbiten den närmaste punkten ligger (0 = början, 1 = slutet)
+            float amount = Mathf.Clamp01(Vector2.Dot(point - startPoint, direction) / direction.sqrMagnitude);
+            Vector2 closestPoint = startPoint + direction * amount;
+
+            float distance = Vector2.Distance(point, closestPoint);
+
+            if (distance < shortestDistance)
+            {
+                shortestDistance = distance;
+            }
+        }
+
+        return shortestDistance;
     }
 
     // Kistan har en stängd och en öppen modell. Skriptet TreasureChest byter mellan dem

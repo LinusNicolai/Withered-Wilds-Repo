@@ -306,3 +306,11 @@ Life_Fish_Blue;Kit_Life;2;None;0.0;0.17;;0;0.004
 Life_Crab;Kit_Life;2;None;0.0;0.29;;0;0.004
 Life_Frog;Kit_Life;2;None;0.0;0.2;;0;0.004
 World_Tree;World_Tree;3;Mesh1;0.0;270.07;;0;0.0005
+Tree_Wall_1;Kit_Tree_Wall;3;Mesh1;0.0;51.70;;0;0.0005
+Tree_Wall_2;Kit_Tree_Wall;3;Mesh1;0.0;52.66;;0;0.0005
+Tree_Wall_3;Kit_Tree_Wall;3;Mesh1;0.0;49.07;;0;0.0005
+Tree_Wall_4;Kit_Tree_Wall;3;Mesh1;0.0;54.29;;0;0.0005
+Tree_Wall_5;Kit_Tree_Wall;3;Mesh1;0.0;50.14;;0;0.0005
+Tree_Wall_6;Kit_Tree_Wall;3;Mesh1;0.0;51.76;;0;0.0005
+Tree_Wall_End_1;Kit_Tree_Wall;3;Mesh1;0.0;39.06;;0;0.0005
+Tree_Wall_End_2;Kit_Tree_Wall;3;Mesh1;0.0;35.48;;0;0.0005
