@@ -9,6 +9,9 @@ onBoardingDoNotAskAgain = true
 showPackageIndexes = false
 showStatusBar = false
 scopes = {
+	"last_search.66F56946" = "t:scene"
+	"OpenInspectorPreview.66F56946" = "0"
+	"currentGroup.66F56946" = "all"
 }
 providers = {
 	asset = {
@@ -67,6 +70,7 @@ objectSelectors = {
 recentSearches = [
 ]
 searchItemFavorites = [
+	"GlobalObjectId_V1-1-f41d97c817457944d8bf01190530d5ee-102900000-0"
 ]
 savedSearchesSortOrder = 0
 showSavedSearchPanel = false
