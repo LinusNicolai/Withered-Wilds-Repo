@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     public float RunningSpeed = 5.5f;     // Fart när man springer
     public float CrouchSpeed = 1.25f;     // Fart när man hukar
     private bool isRunning = false;       // Sant när spelaren springer
+    private bool isRunToggledOn = false;  // Sant när spring är påslaget med Shift
 
     //--Jumping variables--
     public float GravityStrength = -20f;  // Tyngdkraften, minus betyder neråt
@@ -46,20 +47,25 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     public float RollTime = 0.8f;         // Hur länge en rullning varar
     public float RollStartSpeed = 7f;     // Farten i början av rullningen
     public float RollEndSpeed = 3f;       // Farten i slutet av rullningen
-    private float rollSpeed = 0f;         // Rullningens fart just nu
-    private float rollTimer = 0f;         // Hur länge man har rullat
+    private float rollSpeed;              // Rullningens fart just nu
+    private float rollTimer;              // Hur länge man har rullat
     private bool isRolling = false;       // Sant medan spelaren rullar
     private Vector3 rollDirection;        // Hållet man rullar åt
 
-    //--Pick up variables--
-    public int WoodCount = 0;             // Antal trä
-    public int StoneCount = 0;            // Antal sten
-    private GameObject nearbyItem;        // Saken som ligger nära spelaren
+    //--Animation variables--
+    public Animator PlayerAnimator;       // Spelar upp animationerna
+    public Transform PlayerModel;         // Figuren som syns
+    public float TurnSpeed = 12f;         // Hur snabbt figuren vänder sig
+    private float smoothSpeed = 0f;       // Farten, men den ändras mjukt
+    private float timeInAir = 0f;         // Hur länge man har varit i luften
+    private bool isInAir = false;         // Sant när man hoppar eller faller
+    private Quaternion modelRotation;     // Dit figuren tittar just nu
+    private Quaternion targetRotation;    // Dit figuren ska titta
 
     /// <summary>
     /// Körs en gång när spelet startar
     /// </summary>
-    void Start()                          // Körs en gång när spelet startar
+    void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;  // Lås muspekaren mitt på skärmen
         CurrentStamina = MaxStamina;      // Börja med full stamina
@@ -68,29 +74,37 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
         // Kom ihåg hur spelaren ser ut när den står upp
         normalScale = Controller.height;     // Spara höjden
         standingCenter = Controller.center;  // Spara mitten
+
+        // Figuren tittar åt samma håll som spelaren från början
+        modelRotation = transform.rotation;   // Nuvarande riktning
+        targetRotation = transform.rotation;  // Önskad riktning
     }
 
     /// <summary>
     /// Körs en gång per bild. Varje rad är en sak som spelaren kan göra
     /// </summary>
-    void Update()                         // Körs en gång per bild
+    void Update()
     {
         RestartScene();                   // Starta om med T
         TurnWithMouse();                  // Vrid med musen
-        
-
         CheckGround();                    // Kolla marken
         Jump();                           // Hoppa
         ApplyGravity();                   // Lägg på tyngdkraft
-        Crouch();                         // Huka
-
+        CrouchManager();                  // Huka
+        // CrouchDown()
+        // StandUp()
         ReadMovementKeys();               // Läs tangenterna
         ChooseSpeed();                    // Välj fart
+        // IsMoving()
         UpdateStamina();                  // Uppdatera stamina
-
         Roll();                           // Rulla
-        PickUp();                         // Plocka upp
+        // StartRoll()
+        ////IsMoving()
+        // ContinueRoll()
         MovePlayer();                     // Flytta spelaren
+
+        UpdateAnimations();               // Skicka värden till Animatorn
+        TurnModel();                      // Vänd figuren
     }
 
     //==================== GAME ====================
@@ -98,7 +112,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Starta om scenen med T
     /// </summary>
-    void RestartScene()                   // Startar om scenen
+    void RestartScene()
     {
         if (Input.GetKeyDown(KeyCode.T))  // Om man trycker på T
         {
@@ -106,6 +120,9 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
         }
     }
 
+    /// <summary>
+    /// Spelaren dör och tappar [...]
+    /// </summary>
     void Die()
     {
         //spelaren dör
@@ -117,10 +134,10 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Läs av musen och vrid spelaren i sidled
     /// </summary>
-    void TurnWithMouse()                  // Vrider spelaren i sidled
+    void TurnWithMouse()
     {
-        float mouseX = Input.GetAxis("Mouse X");  // Hur mycket musen har flyttats i sidled
-        float rotation = mouseX * MouseSensitivity;  // Räkna ut hur mycket spelaren ska vridas
+        float mouseX = Input.GetAxis("Mouse X");       // Hur mycket musen har flyttats i sidled
+        float rotation = mouseX * MouseSensitivity;    // Räkna ut hur mycket spelaren ska vridas
 
         transform.Rotate(0f, rotation, 0f);  // Vrid spelaren runt Y-axeln
     }
@@ -129,63 +146,61 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Kolla om spelaren står på marken eller är i luften
     /// </summary>
-    void CheckGround()                    // Kollar om spelaren står på marken
+    void CheckGround()
     {
         isGrounded = Controller.isGrounded;  // Fråga CharacterController om den rör marken
 
-        if (isGrounded)                   // Om spelaren står på marken
-        {
-            Debug.Log("Is Grounded");     // Skriv ut i Console
-            Land();                       // Kör koden för marken
-        }
-    }
-
-    /// <summary>
-    /// Spelaren har marken under fötterna
-    /// </summary>
-    void Land()                           // Körs när spelaren har mark under fötterna
-    {
-        // Håll spelaren fast mot marken när den står still
-        if (velocity.y < 0)               // Om spelaren är på väg neråt
+        if (isGrounded && velocity.y < 0)     // Om spelaren står på marken och faller
         {
             velocity.y = -2f;             // Håll spelaren tryckt mot marken
         }
+
+        if (isGrounded)                   // Om man står på marken
+        {
+            timeInAir = 0f;               // Nollställ tiden i luften
+            isInAir = false;              // Man är inte i luften
+        }
+        else                              // Annars
+        {
+            timeInAir += Time.deltaTime;  // Räkna tiden i luften
+
+            if (timeInAir > 0.2f)         // Små gupp ska inte räknas som att falla
+            {
+                isInAir = true;           // Nu faller man
+            }
+        }
     }
 
-    /// <summary>
-    /// Spelaren kan bara göra en sak i taget: hoppa, rulla eller plocka upp
-    /// </summary>
-    bool CanStartAction()                 // Svarar på om man får göra något nytt
-    {
-        return isGrounded && !isRolling;  // Ja om man står på marken och inte rullar
-    }
 
     /// <summary>
     /// Hoppa med mellanslag (kostar stamina)
     /// </summary>
-    void Jump()                           // Sköter hoppet
+    void Jump()
     {
-        if (Input.GetButtonDown("Jump") && CanStartAction())  // Om man trycker mellanslag och får hoppa
+        if (Input.GetButtonDown("Jump") && isGrounded && !isRolling)  // Om man trycker mellanslag och får hoppa
         {
             CurrentStamina -= JumpStaminaCost;  // Dra av stamina
             velocity.y = Mathf.Sqrt(-2f * JumpHeight * GravityStrength);  // Farten uppåt som ger rätt hopphöjd
+
+            isInAir = true;               // Nu är man i luften
+            PlayJumpAnimation();          // Spela hoppet
         }
     }
 
     /// <summary>
     /// Tyngdkraft: dra spelaren neråt
     /// </summary>
-    void ApplyGravity()                   // Sköter tyngdkraften
+    void ApplyGravity()
     {
         velocity.y += GravityStrength * Time.deltaTime;  // Fallet blir snabbare för varje bild
     }
 
     /// <summary>
-    /// Huka (växla med vänster Ctrl)
+    /// Huka (växla med vänster Ctrl när man inte springer)
     /// </summary>
-    void Crouch()                         // Växlar mellan att huka och stå
+    void CrouchManager()
     {
-        if (Input.GetKeyDown(KeyCode.LeftControl))  // Om man trycker vänster Ctrl
+        if (Input.GetKeyDown(KeyCode.LeftControl) && !isRunning)  // Ctrl hukar bara när man inte springer
         {
             if (isCrouching == false)     // Om man står upp
             {
@@ -201,7 +216,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Gör spelaren låg
     /// </summary>
-    void CrouchDown()                     // Gör spelaren låg
+    void CrouchDown()
     {
         isCrouching = true;               // Kom ihåg att man hukar
         Controller.height = crouchScale;  // Sänk höjden
@@ -213,7 +228,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Gör spelaren hög igen
     /// </summary>
-    void StandUp()                        // Gör spelaren hög igen
+    void StandUp()
     {
         isCrouching = false;              // Kom ihåg att man står
         Controller.height = normalScale;  // Vanlig höjd
@@ -221,9 +236,60 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     }
 
     /// <summary>
+    /// Rulla med C, eller Ctrl när man springer
+    /// </summary>
+    void Roll()
+    {
+        bool pressedRollKey = Input.GetKeyDown(KeyCode.C);                                  // Tryckte på C
+        bool pressedCtrlWhileRunning = Input.GetKeyDown(KeyCode.LeftControl) && isRunning;  // Ctrl medan man springer
+
+        if ((pressedRollKey || pressedCtrlWhileRunning) && isGrounded && !isRolling)  // Om man får rulla
+        {
+            StartRoll();                  // Starta rullningen
+        }
+
+        if (isRolling)                    // Om man rullar
+        {
+            ContinueRoll();               // Fortsätt rulla
+        }
+    }
+
+    /// <summary>
+    /// Förbereder en ny rullning
+    /// </summary>
+    void StartRoll()
+    {
+        isRolling = true;                 // Nu rullar man
+        rollTimer = 0f;                   // Nollställ tiden
+        rollDirection = direction;        // Rulla dit man trycker
+
+        // Trycker man inte åt något håll blir det rakt fram
+        if (!IsMoving())                  // Om man står still
+        {
+            rollDirection = PlayerModel.forward;  // Rulla dit figuren tittar
+        }
+
+        PlayRollAnimation();              // Spela rullningen
+    }
+
+    /// <summary>
+    /// Snabbast i början och långsammare mot slutet
+    /// </summary>
+    void ContinueRoll()
+    {
+        rollSpeed = Mathf.Lerp(RollStartSpeed, RollEndSpeed, rollTimer / RollTime);  // Farten går mjukt från start till slut
+        rollTimer += Time.deltaTime;      // Räkna tiden
+
+        if (rollTimer >= RollTime)        // Om tiden är slut
+        {
+            isRolling = false;            // Sluta rulla
+        }
+    }
+
+    /// <summary>
     /// Läs av tangenterna (W/S = framåt/bakåt, A/D = sidled)
     /// </summary>
-    void ReadMovementKeys()               // Läser W, A, S och D
+    void ReadMovementKeys()
     {
         float forward = Input.GetAxisRaw("Vertical");  // W ger 1, S ger -1
         float sideways = Input.GetAxisRaw("Horizontal");  // D ger 1, A ger -1
@@ -236,7 +302,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Trycker spelaren på någon av tangenterna W, A, S eller D?
     /// </summary>
-    bool IsMoving()                       // Svarar på om man trycker åt något håll
+    bool IsMoving()
     {
         return direction.magnitude > 0;   // Ja om riktningen har en längd
     }
@@ -244,10 +310,20 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Välj hastighet: huka, springa eller gå
     /// </summary>
-    void ChooseSpeed()                    // Väljer rätt fart
+    void ChooseSpeed()
     {
-        // Spring om Shift hålls, spelaren inte är trött eller hukar, och rör sig
-        isRunning = Input.GetKey(KeyCode.LeftShift) && !IsExhausted && !isCrouching && IsMoving();  // Sant om alla villkor stämmer
+        if (Input.GetKeyDown(KeyCode.LeftShift))  // Om man trycker på Shift
+        {
+            isRunToggledOn = !isRunToggledOn;     // Slå på eller av spring
+        }
+
+        if (IsExhausted)                          // Om man är trött
+        {
+            isRunToggledOn = false;               // Stäng av spring
+        }
+
+        // Spring om det är påslaget, spelaren inte hukar och rör sig
+        isRunning = isRunToggledOn && !isCrouching && IsMoving();  // Sant om alla villkor stämmer
 
         if (isCrouching)                  // Om man hukar
         {
@@ -266,7 +342,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Stamina: dra av när man springer, fyll på annars
     /// </summary>
-    void UpdateStamina()                  // Sköter stamina
+    void UpdateStamina()
     {
         if (isRunning)                    // Om man springer
         {
@@ -293,7 +369,7 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     /// <summary>
     /// Flytta spelaren: sidled/framåt och fall/hopp i ett enda Move
     /// </summary>
-    void MovePlayer()                     // Flyttar spelaren
+    void MovePlayer()
     {
         Vector3 movement = direction * CurrentSpeed;  // Riktning gånger fart
 
@@ -307,104 +383,102 @@ public class PlayerMovement : MonoBehaviour  // Klassen som styr spelaren
     }
 
 
-    //==================== RULLA ====================
+    //==================== ANIMATIONER ====================
 
     /// <summary>
-    /// Rulla med C, åt det håll man trycker på
+    /// Skickar värden till Animatorn, som sedan väljer rätt animation
     /// </summary>
-    void Roll()                           // Sköter rullningen
+    void UpdateAnimations()
     {
-        if (Input.GetKeyDown(KeyCode.C) && CanStartAction())  // Om man trycker C och får rulla
+        float targetSpeed = 0f;           // Farten är 0 om man står still
+
+        if (IsMoving())                   // Om man rör sig
         {
-            StartRoll();                  // Starta rullningen
+            targetSpeed = CurrentSpeed;   // Använd spelarens fart
         }
 
-        if (isRolling)                    // Om man rullar
-        {
-            ContinueRoll();               // Fortsätt rulla
-        }
+        // Ändra farten lite i taget, så att gång tonas mjukt över till löpning
+        smoothSpeed = Mathf.Lerp(smoothSpeed, targetSpeed, 10f * Time.deltaTime);  // Närma sig farten
+
+        PlayerAnimator.SetFloat("Speed", smoothSpeed);        // Skicka farten
+        PlayerAnimator.SetBool("IsMoving", IsMoving());       // Rör man sig?
+        PlayerAnimator.SetBool("IsCrouching", isCrouching);   // Hukar man?
+        PlayerAnimator.SetBool("IsInAir", isInAir);           // Är man i luften?
     }
 
     /// <summary>
-    /// Förbereder en ny rullning
+    /// Vänder figuren mjukt åt det håll den går
     /// </summary>
-    void StartRoll()                      // Förbereder en ny rullning
+    void TurnModel()
     {
-        isRolling = true;                 // Nu rullar man
-        rollTimer = 0f;                   // Nollställ tiden
-        rollDirection = direction;        // Rulla dit man trycker
-
-        // Trycker man inte åt något håll blir det rakt fram
-        if (!IsMoving())                  // Om man står still
+        if (IsMoving() && !isRolling)     // Om man går och inte rullar
         {
-            rollDirection = transform.forward;  // Rulla rakt fram
+            targetRotation = Quaternion.LookRotation(direction);  // Titta dit man går
         }
+
+        modelRotation = Quaternion.Slerp(modelRotation, targetRotation, TurnSpeed * Time.deltaTime);  // Vrid lite i taget
+        PlayerModel.rotation = modelRotation;  // Vrid figuren
     }
 
     /// <summary>
-    /// Snabbast i början och långsammare mot slutet
+    /// Väljer hopp på stället eller hopp i farten
     /// </summary>
-    void ContinueRoll()                   // Körs varje bild under rullningen
+    void PlayJumpAnimation()
     {
-        rollSpeed = Mathf.Lerp(RollStartSpeed, RollEndSpeed, rollTimer / RollTime);  // Farten går mjukt från start till slut
-        rollTimer += Time.deltaTime;      // Räkna tiden
+        string jumpAnimation = "Jump";    // Vanligt hopp
 
-        if (rollTimer >= RollTime)        // Om tiden är slut
+        if (smoothSpeed > 1.5f)           // Om man har fart
         {
-            isRolling = false;            // Sluta rulla
+            jumpAnimation = ChooseRunningJump();  // Välj hopp med rätt fot
         }
-    }
 
-    //==================== PLOCKA UPP ====================
-
-    /// <summary>
-    /// Plocka upp med E, om det ligger något nära
-    /// </summary>
-    void PickUp()                         // Sköter upplockning
-    {
-        if (Input.GetKeyDown(KeyCode.E) && nearbyItem != null && CanStartAction())  // Om man trycker E nära en sak
-        {
-            GrabItem();                   // Plocka upp saken
-        }
+        PlayerAnimator.CrossFadeInFixedTime(jumpAnimation, 0.08f);  // Tona över till hoppet
     }
 
     /// <summary>
-    /// Räkna materialet och ta bort saken
+    /// Svarar med vilket hopp som passar foten som är på marken
     /// </summary>
-    void GrabItem()                       // Räknar och tar bort saken
+    string ChooseRunningJump()
     {
-        if (nearbyItem.name.StartsWith("Pickup_Sticks"))  // Om namnet börjar som en pinne
+        float stepProgress = PlayerAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime % 1f;  // Hur långt in i steget, 0 till 1
+
+        if (stepProgress > 0.15f && stepProgress < 0.65f)  // Första delen av steget
         {
-            WoodCount += 1;               // Ett trä till
-        }
-        else                              // Annars
-        {
-            StoneCount += 1;              // Annars en sten till
+            return "Jump_Left_Foot";      // Hoppa med vänster
         }
 
-        Destroy(nearbyItem);              // Ta bort saken från scenen
-        nearbyItem = null;                // Ingen sak är nära längre
+        return "Jump_Right_Foot";         // Annars höger
     }
 
     /// <summary>
-    /// Unity anropar den här medan spelaren står i en osynlig bubbla (trigger)
+    /// Väljer rullning efter vinkeln mellan figuren och rullriktningen
     /// </summary>
-    void OnTriggerStay(Collider other)    // Körs så länge man är inne i en trigger
+    void PlayRollAnimation()
     {
-        if (other.name.StartsWith("Pickup"))  // Om det är något man kan plocka upp
-        {
-            nearbyItem = other.gameObject;  // Spara saken
-        }
-    }
+        float angle = Vector3.SignedAngle(PlayerModel.forward, rollDirection, Vector3.up);  // Vinkeln i grader
+        string rollAnimation;             // Namnet på animationen
 
-    /// <summary>
-    /// Unity anropar den här när spelaren lämnar bubblan
-    /// </summary>
-    void OnTriggerExit(Collider other)    // Körs när man lämnar en trigger
-    {
-        if (other.gameObject == nearbyItem)  // Om det var den sparade saken
+        if (Mathf.Abs(angle) < 50f)       // Rulla framåt
         {
-            nearbyItem = null;            // Ingen sak är nära längre
+            rollAnimation = "Roll";
+            targetRotation = Quaternion.LookRotation(rollDirection);
         }
+        else if (Mathf.Abs(angle) > 130f) // Rulla bakåt
+        {
+            rollAnimation = "Roll_Back";
+            targetRotation = Quaternion.LookRotation(-rollDirection);
+        }
+        else if (angle > 0)               // Rulla åt höger
+        {
+            rollAnimation = "Roll_Right";
+            targetRotation = modelRotation;
+        }
+        else                              // Rulla åt vänster
+        {
+            rollAnimation = "Roll_Left";
+            targetRotation = modelRotation;
+        }
+
+        PlayerAnimator.CrossFadeInFixedTime(rollAnimation, 0.14f);  // Tona över till rullningen
     }
 }
