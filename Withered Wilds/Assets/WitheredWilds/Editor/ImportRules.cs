@@ -7,7 +7,7 @@ using UnityEngine;
 public class ImportRules : AssetPostprocessor
 {
     // De här animationerna ska börja om när de är slut
-    private static readonly string[] LoopingClips = { "Idle", "Walk", "Run", "Roll", "Charge", "Enchant", "Rest", "Hold", "Stunned", "Fly", "Slide", "Glide", "Dive" };
+    private static readonly string[] LoopingClips = { "Idle", "Walk", "Run", "Roll", "Charge", "Enchant", "Rest", "Hold", "Stunned", "Fly", "Slide", "Glide", "Dive", "Fall", "Jog", "Crouch_Idle", "Crouch_Walk" };
 
     private bool IsNewPackageFile()
     {
@@ -33,6 +33,12 @@ public class ImportRules : AssetPostprocessor
             importer.animationType = ModelImporterAnimationType.Generic;
             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             importer.importAnimation = true;
+
+            // Spelaren syns hela tiden, så dess animationer sparas exakt som de är gjorda
+            if (assetPath.Contains("/Player/Models/"))
+            {
+                importer.animationCompression = ModelImporterAnimationCompression.Off;
+            }
         }
         else
         {
@@ -59,7 +65,7 @@ public class ImportRules : AssetPostprocessor
 
     private static bool UsesCreatureColors(string modelPath)
     {
-        string[] folders = { "/Animals/Models/", "/Biome_Bosses/Models/", "/Effects/Models/", "/Boss/Models/", "/Weapons/", "/Fire/Models/", "/Arena/" };
+        string[] folders = { "/Animals/Models/", "/Biome_Bosses/Models/", "/Effects/Models/", "/Boss/Models/", "/Weapons/", "/Fire/Models/", "/Arena/", "/Player/Models/" };
 
         foreach (string folder in folders)
         {
@@ -86,7 +92,7 @@ public class ImportRules : AssetPostprocessor
 
     public static bool HasAnimations(string modelPath)
     {
-        return modelPath.Contains("/Animals/Models/") || modelPath.Contains("/Boss/Models/") || modelPath.Contains("/Biome_Bosses/Models/") || modelPath.Contains("/Weapons/");
+        return modelPath.Contains("/Animals/Models/") || modelPath.Contains("/Boss/Models/") || modelPath.Contains("/Biome_Bosses/Models/") || modelPath.Contains("/Weapons/") || modelPath.Contains("/Player/Models/");
     }
 
     // Ger animationerna korta namn och väljer vilka som ska börja om från början
@@ -102,6 +108,12 @@ public class ImportRules : AssetPostprocessor
 
             clip.name = shortName;
             clip.loopTime = Array.IndexOf(LoopingClips, shortName) >= 0;
+
+            // Igelkotten rullar runt och runt, men spelaren rullar bara ett varv
+            if (shortName == "Roll" && importer.assetPath.Contains("/Player/"))
+            {
+                clip.loopTime = false;
+            }
         }
 
         return clips;

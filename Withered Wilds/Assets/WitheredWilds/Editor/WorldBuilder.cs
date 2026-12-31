@@ -80,6 +80,7 @@ public static class WorldBuilder
 
             ShowProgress("Skapar prefabs", 0.18f);
             CreateAllPrefabs();
+            CreateMeadowPrefabs();
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -151,7 +152,7 @@ public static class WorldBuilder
 
         if (world == null || world.transform.Find("Landmarks") == null)
         {
-            EditorUtility.DisplayDialog("Withered Wilds", "Öppna scenen med ön först. Den heter Withered_Wilds_World och ligger i mappen WitheredWilds.", "OK");
+            EditorUtility.DisplayDialog("Withered Wilds", "Öppna scenen med ön först. Den heter Withered_Wilds_World från början.", "OK");
             return;
         }
 
@@ -165,9 +166,13 @@ public static class WorldBuilder
             ShowProgress("Skapar prefabs", 0.3f);
             paletteMaterial = CreatePaletteMaterial();
             CreateAllPrefabs();
+            CreateMeadowPrefabs();
 
-            ShowProgress("Bygger muren runt världsträdet", 0.7f);
+            ShowProgress("Bygger muren runt världsträdet", 0.6f);
             CreateTreeWall(world.transform);
+
+            ShowProgress("Lägger ut gräs och blommor", 0.8f);
+            UpdateGrass(world.transform);
 
             EditorSceneManager.MarkSceneDirty(world.scene);
             AssetDatabase.SaveAssets();
@@ -690,9 +695,7 @@ public static class WorldBuilder
         terrain.heightmapPixelError = 6f;
         terrain.basemapDistance = 3000f;
 
-        // Dra ner de här två om spelet går långsamt
-        terrain.detailObjectDistance = 80f;
-        terrain.detailObjectDensity = 0.8f;
+        SetGrassSettings(terrain);
 
         EditorUtility.SetDirty(terrainData);
     }
@@ -718,9 +721,23 @@ public static class WorldBuilder
         return heights;
     }
 
+    // Lägger ut allt gräs och alla blommor. Det gamla gräset på marken byts ut
     private static void AddGrassAndFlowers(TerrainData terrainData)
     {
-        string[] plantNames = { "Grass_Tuft", "Grass_Tall", "Flowers_White", "Flowers_Blue", "Flowers_Red", "Field_Wheat" };
+        string[] plantNames =
+        {
+            "Meadow_Grass_1",
+            "Meadow_Grass_2",
+            "Forest_Grass_1",
+            "Forest_Grass_2",
+            "Meadow_Wheat",
+            "Meadow_Daisies",
+            "Meadow_Leaves",
+            "Meadow_Lupin",
+            "Flowers_Blue",
+            "Flowers_Red"
+        };
+
         List<DetailPrototype> plants = new List<DetailPrototype>();
         List<int[,]> plantMaps = new List<int[,]>();
 
@@ -736,27 +753,142 @@ public static class WorldBuilder
             plant.usePrototypeMesh = true;
             plant.renderMode = DetailRenderMode.VertexLit;
             plant.useInstancing = true;
-            plant.minWidth = 0.75f;
-            plant.maxWidth = 1.35f;
-            plant.minHeight = 0.75f;
-            plant.maxHeight = 1.35f;
+            plant.useDensityScaling = true;
+            plant.minWidth = 0.8f;
+            plant.maxWidth = 1.25f;
+            plant.minHeight = 0.8f;
+            plant.maxHeight = 1.2f;
             plant.healthyColor = Color.white;
             plant.dryColor = Color.white;
+
+            // Gräset lutar med marken, så att det inte svävar i backar
+            plant.alignToGround = 1f;
 
             plants.Add(plant);
             plantMaps.Add(ReadPlantMap(plantName));
         }
 
-        terrainData.detailPrototypes = plants.ToArray();
-
-#if UNITY_2022_2_OR_NEWER
+        // Små rutor (20 meter) gör att bara det gräs som syns behöver ritas
+        terrainData.SetDetailResolution(DetailMapSize, 8);
         terrainData.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
-#endif
+        terrainData.detailPrototypes = plants.ToArray();
 
         for (int plantNumber = 0; plantNumber < plantMaps.Count; plantNumber++)
         {
             terrainData.SetDetailLayer(0, 0, plantNumber, plantMaps[plantNumber]);
         }
+    }
+
+    // Går spelet långsamt? Sänk de här två på marken i scenen (Ground > Terrain > Settings)
+    private static void SetGrassSettings(Terrain terrain)
+    {
+        terrain.detailObjectDistance = 72f;
+        terrain.detailObjectDensity = 1f;
+    }
+
+    // Gräset har ett eget material, eftersom stråna tonar från mörkt till ljust och vajar i vinden
+    private static void CreateMeadowPrefabs()
+    {
+        string[] plantNames =
+        {
+            "Meadow_Grass_1",
+            "Meadow_Grass_2",
+            "Forest_Grass_1",
+            "Forest_Grass_2",
+            "Meadow_Wheat",
+            "Meadow_Daisies",
+            "Meadow_Leaves",
+            "Meadow_Lupin"
+        };
+
+        GameObject modelFile = AssetDatabase.LoadAssetAtPath<GameObject>(rootFolder + "Models/Kit_Ground_Plants_2.fbx");
+
+        if (modelFile == null)
+        {
+            Debug.LogWarning("Hittar inte Kit_Ground_Plants_2.fbx, så det nya gräset kan inte läggas ut.");
+            return;
+        }
+
+        Material meadowMaterial = CreateMeadowMaterial();
+
+        if (!AssetDatabase.IsValidFolder(rootFolder + "Prefabs/Ground_Plants"))
+        {
+            AssetDatabase.CreateFolder(rootFolder + "Prefabs", "Ground_Plants");
+        }
+
+        foreach (string plantName in plantNames)
+        {
+            Transform plantModel = modelFile.transform.Find(plantName);
+
+            if (plantModel == null)
+            {
+                Debug.LogWarning("Hittar inte modellen " + plantName);
+                continue;
+            }
+
+            GameObject plant = new GameObject(plantName);
+            plant.AddComponent<MeshFilter>().sharedMesh = plantModel.GetComponent<MeshFilter>().sharedMesh;
+
+            MeshRenderer meshRenderer = plant.AddComponent<MeshRenderer>();
+            meshRenderer.sharedMaterial = meadowMaterial;
+            meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+
+            string prefabPath = rootFolder + "Prefabs/Ground_Plants/" + plantName + ".prefab";
+            prefabs[plantName] = PrefabUtility.SaveAsPrefabAsset(plant, prefabPath);
+
+            Object.DestroyImmediate(plant);
+        }
+    }
+
+    private static Material CreateMeadowMaterial()
+    {
+        PrepareMeadowTexture();
+
+        Texture2D colors = LoadTexture("Meadow_Colors.png");
+        Material material = CreateMaterial("World_Meadow");
+
+        SetColorTexture(material, colors, Color.white, 0f);
+
+        // Stråna ska synas från båda håll
+        material.SetFloat("_Cull", 0f);
+        material.doubleSidedGI = true;
+
+        Shader windShader = AssetDatabase.LoadAssetAtPath<Shader>(rootFolder + "Shaders/Meadow_Grass.shader");
+
+        if (projectUsesUrp && windShader != null)
+        {
+            Shader standardShader = material.shader;
+
+            material.shader = windShader;
+            material.SetTexture("_BaseMap", colors);
+
+            // Fungerar inte vinden på den här datorn används det vanliga materialet i stället
+            for (int passNumber = 0; passNumber < material.passCount; passNumber++)
+            {
+                ShaderUtil.CompilePass(material, passNumber, true);
+            }
+
+            if (ShaderUtil.ShaderHasError(windShader))
+            {
+                Debug.LogWarning("Withered Wilds: vinden i gräset fungerar inte här, så gräset står stilla.");
+                material.shader = standardShader;
+            }
+        }
+
+        EditorUtility.SetDirty(material);
+        return material;
+    }
+
+    private static void PrepareMeadowTexture()
+    {
+        TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(rootFolder + "Textures/Meadow_Colors.png");
+
+        importer.wrapMode = TextureWrapMode.Clamp;
+        importer.filterMode = FilterMode.Bilinear;
+        importer.mipmapEnabled = false;
+        importer.textureCompression = TextureImporterCompression.Uncompressed;
+
+        importer.SaveAndReimport();
     }
 
     private static int[,] ReadPlantMap(string plantName)
@@ -850,6 +982,28 @@ public static class WorldBuilder
         smallThings.gameObject.AddComponent<HideFarChunks>().viewDistance = 320f;
 
         SetUpTreeGate(gate);
+    }
+
+    // Byter gräset på marken i en värld som redan är byggd
+    private static void UpdateGrass(Transform world)
+    {
+        Transform ground = world.Find("Ground");
+
+        if (ground == null)
+        {
+            Debug.LogWarning("Withered Wilds: hittar inte marken (Ground), så gräset byttes inte.");
+            return;
+        }
+
+        Terrain terrain = ground.GetComponent<Terrain>();
+
+        AddGrassAndFlowers(terrain.terrainData);
+        SetGrassSettings(terrain);
+
+        terrain.Flush();
+
+        EditorUtility.SetDirty(terrain);
+        EditorUtility.SetDirty(terrain.terrainData);
     }
 
     // ============================================================ Muren runt världsträdet

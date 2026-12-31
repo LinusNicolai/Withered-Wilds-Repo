@@ -1,0 +1,16 @@
+Spelarens animationer bygger på inspelade rörelser från CMU Graphics Lab Motion Capture Database.
+
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+
+Datan är fri att använda, även i spel som säljs. Man får inte sälja själva rörelsefilerna vidare.
+
+Inspelningar som används:
+Walk, Jog, Run  Gjorda för hand. Fotens väg genom luften kommer från 35_01 och 127_07
+Crouch_Walk    136_09
+Crouch_Idle    136_10
+Idle           111_28
+Jump, Fall, Land  Gjorda för hand
+Roll (alla)    128_11
+
+Rörelserna är flyttade till spelfiguren och ändrade: slingorna är gjorda på nytt, fötterna är låsta mot marken och rullningarna åt andra håll är omgjorda.
