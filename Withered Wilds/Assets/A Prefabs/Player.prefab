@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5763153819029015094}
   - component: {fileID: 4525253285351197348}
   - component: {fileID: 4128225551675794145}
+  - component: {fileID: 4748282525495882808}
   m_Layer: 0
   m_Name: Third Person Camera
   m_TagString: Untagged
@@ -30,8 +31,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1532921331508282544}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.10371691, y: -3.1587027e-10, z: -2.278465e-10, w: 0.9946069}
-  m_LocalPosition: {x: 8.143188, y: 0.8717592, z: -8.731552}
+  m_LocalRotation: {x: 0.06425671, y: 0.000000038359783, z: -0.000000002469978, w: 0.9979334}
+  m_LocalPosition: {x: 8.14319, y: 2.2913394, z: -6.7564125}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -100,7 +101,7 @@ MonoBehaviour:
     RotationDamping: {x: 0, y: 0, z: 0}
     QuaternionDamping: 1
   OrbitStyle: 0
-  Radius: 5
+  Radius: 3
   Orbits:
     Top:
       Radius: 2
@@ -124,9 +125,9 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: -10
+    Value: 10.59
     Center: 17.5
-    Range: {x: -10, y: 45}
+    Range: {x: -85, y: 80}
     Wrap: 0
     Recentering:
       Enabled: 0
@@ -261,17 +262,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDeoccluder
   CollideAgainst:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9
   IgnoreTag: Player
   TransparentLayers:
     serializedVersion: 2
     m_Bits: 0
-  MinimumDistanceFromTarget: 0.3
+  MinimumDistanceFromTarget: 0.1
   AvoidObstacles:
     Enabled: 1
     DistanceLimit: 0
     MinimumOcclusionTime: 0
-    CameraRadius: 0.4
+    CameraRadius: 0.2
     UseFollowTarget:
       Enabled: 0
       YOffset: 0
@@ -286,6 +287,36 @@ MonoBehaviour:
     NearLimit: 5
     FarLimit: 30
     MaxQualityBoost: 0.2
+--- !u!114 &4748282525495882808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532921331508282544}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7de3aefa901374ba29464584a3109a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDecollider
+  CameraRadius: 0.2
+  Decollision:
+    Enabled: 0
+    ObstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    UseFollowTarget:
+      Enabled: 0
+      YOffset: 0
+    Damping: 0.5
+    SmoothingTime: 0
+  TerrainResolution:
+    Enabled: 1
+    TerrainLayers:
+      serializedVersion: 2
+      m_Bits: 8
+    MaximumRaycast: 10
+    Damping: 0.5
 --- !u!1 &2276008722225028038
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,8 +378,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3901765519213924856}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.10371692, y: 0, z: 0, w: 0.99460685}
-  m_LocalPosition: {x: 8.14319, y: 0.87175924, z: -8.73155}
+  m_LocalRotation: {x: 0.06425672, y: 0.000000038359786, z: -0.0000000024699784, w: 0.9979334}
+  m_LocalPosition: {x: 8.14319, y: 2.2913394, z: -6.7564125}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
